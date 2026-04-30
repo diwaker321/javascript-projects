@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <span class="plus">+</span>
+    <span class="value">0</span>
+    <span class="minus">-</span>
+</body>
+
+<script>
+    const plus = document.querySelector('.plus')
+    const minus = document.querySelector(".minus")
+    const value = document.querySelector(".value")
+    let val = 0;
+    plus.addEventListener("click",()=>{
+        if(val>=0){
+            val+=1
+            value.innerText = val
+        }
+    })
+
+    minus.addEventListener("click" , ()=>{
+        if(val>0){
+            val-=1
+            value.innerText = val
+        }
+    })
+</script>
+</html>

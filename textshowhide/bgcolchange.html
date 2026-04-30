@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+        div{
+            border: 1px solid black;
+            margin: 10px 0px;
+            padding: 10px;
+        }
+        #contentpara{
+            display: block;
+        }
+        .crossbtn{
+            display: none;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="contentbox">
+      <p id="contentpara">
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Vitae officia
+        quasi rem quis pariatur in, odio porro culpa nam laboriosam, aspernatur
+        ipsa repudiandae quia qui totam. Sed earum atque, corporis aspernatur
+        blanditiis explicabo quas quos optio reprehenderit! Dolore unde
+        consequuntur atque assumenda excepturi eius accusamus!
+      </p>
+    </div>
+    <button id="btn"> hide the content box</button>
+    <button id="bgbtn">click to change the background color</button>
+    <button class="crossbtn">X</button>
+
+  </body>
+  <script>
+    const button = document.getElementById('btn')
+    const paracontent = document.getElementById('contentpara')
+
+    const box = document.getElementsByClassName('contentbox')[0]
+    const background_btn = document.getElementById('bgbtn')
+    const crossbtn = document.querySelector(".crossbtn")
+    button.addEventListener("click" , ()=>{
+        const disply = window.getComputedStyle(paracontent).display
+        if(disply=="block"){
+            //content chupa and btn contend me likh de ki unhide the content
+            paracontent.style.display="none"
+            button.innerText="unhide the content box"
+        }else{
+            //content dikhana he 
+            paracontent.style.display="block"
+            button.innerText="hide the content box"
+        }
+    })
+    background_btn.addEventListener("click",()=>{
+        const bgcolor = getComputedStyle(box).backgroundColor
+        box.style.backgroundColor = "red"
+        crossbtn.style.display="block"
+    })
+
+    crossbtn.addEventListener("click",()=>{
+        box.style.backgroundColor="white"
+        crossbtn.style.display="none"
+    })
+  </script>
+</html>

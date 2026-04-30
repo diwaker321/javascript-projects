@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>live content</title>
+</head>
+<body>
+    <input id="input" type="text" placeholder="enter your text which you want to show in below">
+    <p id="output"></p>
+    
+</body>
+
+<script>
+    const input = document.getElementById('input')
+    const output = document.getElementById('output')
+    input.addEventListener('input', (e)=>{
+        console.log('e: ', e);
+        output.innerText = e.target.value
+    })
+</script>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz App</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body,
+      html {
+        width: 100%;
+        height: 100%;
+      }
+      .maincont {
+        width: 100%;
+        height: 100%;
+        background-color: #272626;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .mainbody {
+        width: 40%;
+        border: 1px solid white;
+        background-color: #fff;
+        border-radius: 8px;
+      }
+
+      .mainbody h1 {
+        text-align: center;
+        padding: 10px 0px;
+      }
+      .questionbox {
+        padding: 10px;
+      }
+      ul {
+        list-style-type: none;
+      }
+      ul li {
+        margin: 10px;
+        padding: 8px;
+        cursor: pointer;
+        border-radius: 5px;
+        /* border: 1px solid; */
+        transition: all 0.1s linear;
+      }
+
+      ul li:hover {
+        background-color: #6b6b6b;
+        color: #fff;
+      }
+      .submitDiv {
+        width: 100%;
+        text-align: center;
+        /* border: 1px solid; */
+      }
+      .submitDiv button {
+        width: 90%;
+        margin: 10px;
+        border-radius: 5px;
+        border: none;
+        padding: 10px;
+        font-size: 20px;
+        cursor: pointer;
+      }
+
+      .submitDiv button:hover {
+        background-color: #6b6b6b;
+        color: #fff;
+      }
+      #contentbox {
+        display: none;
+      }
+
+      #thankyoudiv {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="maincont">
+      <div class="mainbody">
+        <h1>Quiz Box</h1>
+        <div id="contentbox">
+          <div class="questionbox">
+            <p></p>
+          </div>
+          <div class="answerBox">
+            <!-- <ul>
+                      <li></li>
+                      <li></li>
+                      <li></li>
+                      <li></li>
+                  </ul> -->
+          </div>
+          <div class="submitDiv">
+            <button id="btn">Next</button>
+          </div>
+        </div>
+        <div id="startbtn" class="submitDiv">
+          <button id="startBtn">Start the game</button>
+        </div>
+        <div id="thankyoudiv">
+          <h1 id="scoreContent"></h1>
+        </div>
+        <ul>
+        </ul>
+      </div>
+    </div>
+  </body>
+
+  <script>
+    const QuizObject = [
+      {
+        quizPage: "1",
+        question: "Q1: What is the capital of India?",
+        Options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
+        CorrectAns: "New Delhi",
+      },
+
+      {
+        quizPage: "2",
+        question: "Q2: Which language is used for styling web pages?",
+        Options: ["HTML", "CSS", "JavaScript", "Python"],
+        CorrectAns: "CSS",
+      },
+
+      {
+        quizPage: "3",
+        question: "Q3: Which HTML tag is used to create a hyperlink?",
+        Options: ["<a>", "<p>", "<div>", "<span>"],
+        CorrectAns: "<a>",
+      },
+
+      {
+        quizPage: "4",
+        question: "Q4: Which company developed JavaScript?",
+        Options: ["Google", "Microsoft", "Netscape", "Apple"],
+        CorrectAns: "Netscape",
+      },
+
+      {
+        quizPage: "5",
+        question: "Q5: Which method is used to print in console in JavaScript?",
+        Options: ["print()", "console.log()", "log()", "write()"],
+        CorrectAns: "console.log()",
+      },
+    ];
+
+    const question = document.querySelector(".questionbox p");
+    const option = document.querySelector(".answerBox");
+    const btn = document.getElementById("btn");
+    const startBtn = document.getElementById("startBtn");
+    const contentbox = document.getElementById("contentbox");
+    const thankyoudiv = document.getElementById("thankyoudiv");
+    const scoreContent = document.getElementById('scoreContent')
+    let rightscore = 0;
+    let questionIndex = 0;
+
+    function showQuestion() {
+      option.innerHTML = "";
+      const response = QuizObject[questionIndex];
+      const ul = document.createElement("ul");
+      question.innerText = response.question;
+
+      response.Options.forEach((data) => {
+        const li = document.createElement("li");
+        li.innerText = data;
+        li.addEventListener("click", () => {
+          if (li.innerText === response.CorrectAns) {
+            rightscore++
+            li.style.backgroundColor = "green";
+            li.style.color = "white";
+
+          } else {
+            li.style.backgroundColor = "red";
+            li.style.color = "white";
+          }
+
+          const all_li = ul.querySelectorAll('li')
+          all_li.forEach((res)=>{
+            res.style.pointerEvents='none' 
+          })
+        });
+        ul.appendChild(li);
+      });
+      option.appendChild(ul);
+
+      if (response.quizPage == QuizObject.length) {
+        btn.innerText = "Submit";
+      }
+    }
+    btn.addEventListener("click", () => {
+      if (questionIndex === QuizObject.length - 1) {
+        if (btn.innerText === "Submit") {
+          contentbox.style.display = "none";
+          startBtn.style.display = "none";
+          thankyoudiv.style.display = "block";
+          scoreContent.innerText=`ThankYou Your Score is : ${rightscore}`
+        }
+      } else {
+        questionIndex++;
+        showQuestion();
+      }
+    });
+
+    startBtn.addEventListener("click", () => {
+      showQuestion();
+      contentbox.style.display = "block";
+      startBtn.style.display = "none";
+    });
+  </script>
+</html>

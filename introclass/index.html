@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buld on and off</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- <script src="./app.js"></script> -->
+    <style>
+         #onblub{
+            display: none;
+         }
+        .fa-regular{
+            font-size: 150px;
+        }
+        .fa-solid{
+            font-size: 150px;
+        }
+        p{
+            border: 1px solid black;
+            width: fit-content;
+            padding: 5px 10px;
+            cursor: pointer;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+        p:hover{
+            background-color: black;
+            color: white;
+        }
+        #on{
+            margin-left: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="maincont">
+        <div class="flex">
+            <div >
+                <i id="offblub" class="fa-regular fa-lightbulb" style="color: rgb(255, 212, 59);"></i>
+            </div>
+    
+            <div >
+                <i id="onblub" class="fa-solid fa-lightbulb" style="color: rgb(255, 212, 59);"></i>
+            </div>
+        </div>
+        <div>
+            <p id="on">ON</p>
+        </div>
+    </div>
+    <p class="demo">content</p>
+</body>
+<!-- <script>
+    // p btn ko utayega
+    const on = document.querySelector("#on") 
+
+    // images ko utayega 
+    const officon = document.querySelector("#offblub")
+    
+    const onicon = document.querySelector("#onblub")
+
+
+
+    const onbtn = on.addEventListener("click" , ()=>{
+        if(onicon.style.display=="none"){
+            onicon.style.display="block"
+            officon.style.display="none"
+            on.innerHTML="OFF"
+        }else{
+            on.innerHTML="ON"
+            officon.style.display="block"
+            onicon.style.display="none"
+        }
+    })
+
+</script> -->
+
+
+<script>
+
+    const contenttag = document.getElementsByClassName("demo")
+    console.log('contenttag: ', contenttag);
+
+    
+</script>
+
+
+</html>

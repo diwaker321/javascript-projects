@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <style>
+    div{
+      width: 200px;
+      height: 200px;
+    }
+    .maindiv{
+      background-color: rgb(60, 59, 59);
+      margin: auto;
+    }
+    .innerdiv{
+      background-color: teal;
+      transition: all 2s;
+      /* transform-origin: left center; */
+    }
+    .innerdiv:hover{
+      transform:  rotateZ(180deg) translate(50px , 100px) ;
+      /* transform: perspective(500px) rotateY(180deg); */
+      /* transform: perspective(500px) rotateZ(180deg); */
+      
+
+
+      /* transform: rotate(90deg); */
+    }
+
+  </style>
+</head>
+<body>
+  <div class="maindiv">
+    <div class="innerdiv"></div>
+  </div>
+</body>
+</html>

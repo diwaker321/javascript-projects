@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        } */
+      .maincont {
+        margin: auto;
+        width: 50%;
+        border: 1px solid;
+      }
+      .uppercont {
+        margin: 10px 0px;
+        width: 100%;
+        text-align: center;
+      }
+      .srchinput {
+        margin: 10px;
+        width: 300px;
+        padding: 10px 5px;
+        /* outline: 1px solid gray; */
+        border: 1px solid gray;
+        /* border: none; */
+        border-radius: 3px;
+      }
+      .searchdiv {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .todo_btn {
+        /* border: 1px solid gray; */
+        padding: 8px 5px;
+        border-radius: 3px;
+        background-color: rgb(169, 92, 241);
+        color: white;
+        cursor: pointer;
+      }
+      .lowerdiv {
+        /* border: 1px solid black; */
+      }
+      ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+      }
+      /* input[type="checkbox"]{
+            display: inline-block;
+        } */
+      ul li {
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="maincont">
+      <div class="uppercont">
+        <h1>Todo List</h1>
+        <div class="searchdiv">
+          <input
+            id="inputtext"
+            class="srchinput"
+            type="search"
+            placeholder="plan your day by writing"
+          />
+          <p id="todobtn" class="todo_btn">Add Todo</p>
+        </div>
+      </div>
+
+      <div class="lowerdiv">
+        <ul id="listsection"></ul>
+      </div>
+    </div>
+  </body>
+  <script>
+    const listsection = document.getElementById("listsection");
+    const todobtn = document.getElementById("todobtn");
+    const inputtext = document.getElementById("inputtext");
+
+    todobtn.addEventListener("click", () => {
+      const div = document.createElement("div");
+      div.style.display = "flex";
+      div.style.gap = "10px";
+      div.style.alignItems = "center";
+      div.style.justifyContent = "center";
+      div.style.margin = "10px 0px";
+      const deletebtn = document.createElement("button");
+      deletebtn.innerText = "Remove Item";
+      deletebtn.style.border = "none";
+      deletebtn.style.backgroundColor = "rgb(169, 92, 241)";
+      deletebtn.style.color = "white";
+      deletebtn.style.padding = "8px 5px";
+      deletebtn.style.cursor = "pointer";
+
+      deletebtn.addEventListener("click", () => {
+        div.remove();
+      });
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.addEventListener("change", () => {
+        li.style.textDecoration = checkbox.checked ? "line-through" : "none";
+      });
+      const li = document.createElement("li");
+      li.innerText = inputtext.value;
+      div.appendChild(checkbox);
+      div.appendChild(li);
+      div.appendChild(deletebtn);
+      listsection.appendChild(div);
+      inputtext.value = "";
+    });
+  </script>
+</html>
